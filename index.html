@@ -268,8 +268,8 @@ dialog .nav{top:50%;transform:translateY(-50%);width:56px;height:56px}dialog .pr
 <script>
 {
 const EMAIL="needhi.28@gmail.com";
-const MEET="";
-document.querySelectorAll('.book').forEach(b=>{b.href=MEET||`mailto:${EMAIL}?subject=Let's%20book%20a%20call`});
+const MEET="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Call with Needhi Dhoker")+"&add="+encodeURIComponent(EMAIL)+"&details="+encodeURIComponent("Pick a time that suits you and add Google Meet video conferencing. Needhi will get the invite.");
+document.querySelectorAll('.book').forEach(b=>{b.href=MEET;b.target="_blank";b.rel="noopener"});
 const toast=document.getElementById('toast');
 const say=m=>{toast.textContent=m;toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1800)};
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(EMAIL);say('Email copied')}catch(e){say(EMAIL)}}));
