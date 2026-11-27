@@ -30,7 +30,7 @@ a{color:inherit}img{display:block}
 
 nav{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,color .3s}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-nav{color:var(--white)}nav.solid{background:rgba(243,241,236,.9);backdrop-filter:blur(10px);color:var(--ink)}
+nav{color:var(--white)}nav.dark{background:rgba(17,17,17,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}nav.solid{background:rgba(243,241,236,.9);backdrop-filter:blur(10px);color:var(--ink)}
 .logo{font-family:Archivo,sans-serif;font-stretch:115%;font-weight:800;font-size:18px;text-decoration:none}
 .links{display:flex;gap:28px;font-size:14px}.links a{text-decoration:none;opacity:.7}.links a:hover{opacity:1}
 
@@ -364,7 +364,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 document.querySelectorAll('.rev').forEach(el=>io.observe(el));
 
 const nav=document.getElementById('nav'),hero=document.getElementById('top');
-addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>hero.offsetHeight-80),{passive:true});
+const navState=()=>{const past=scrollY>hero.offsetHeight-80;nav.classList.toggle('solid',past);nav.classList.toggle('dark',!past&&scrollY>8)};addEventListener('scroll',navState,{passive:true});navState();
 
 }
 </script>
